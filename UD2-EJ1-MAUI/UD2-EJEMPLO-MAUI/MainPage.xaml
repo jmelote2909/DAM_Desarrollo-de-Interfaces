@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UD2_EJEMPLO_MAUI.MainPage"
+             BackgroundColor="CadetBlue"
+             >
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="10"
+            Margin="10,150,10,0">
+            
+            <!-- CREACION DE UN FORMULARIO DE USUARIO -->
+            <Label Text="Por favor, introduce tus credenciales"
+                   TextColor="YellowGreen"
+                   FontSize="20"
+            />
+
+            <Label Text="Usuario"
+                   TextColor="White"
+                   FontSize="10"
+            />
+
+            <Entry Placeholder="Escriba su usuario"
+                   PlaceholderColor="Green"
+            />
+
+            <Label Text="Contraseña"
+                   TextColor="White"
+                   FontSize="10"
+            />
+            
+            <Entry Placeholder="Escriba su contraseña"
+                   PlaceholderColor="Green"
+            />
+
+            <Button Text="Entrar" x:Name="BtnSend"
+                    Clicked="BtnSend_Clicked"
+                    WidthRequest="200" HeightRequest="50"
+                    HorizontalOptions="Start"
+            />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

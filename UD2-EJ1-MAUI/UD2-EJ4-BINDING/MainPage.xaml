@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UD2_EJ4_BINDING.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25" 
+            BackgroundColor="Aqua">
+            
+            <!-- PRIMER BLOQUE: ENTRY DESTINO DEL BINDING-->
+            <HorizontalStackLayout Spacing="10" Padding="10, 30">
+
+                <Label Text="Destino del Binding:"/>
+                <Entry Text="{Binding Source={x:Reference MySlider}, Path=Value, Mode=OneWay, StringFormat='{0:F0}'}" WidthRequest="100" IsReadOnly="True"/>
+
+            </HorizontalStackLayout>
+
+            <!-- SEGUNDO BLOQUE: SLIDER DESTINO DEL BINDING-->
+            <HorizontalStackLayout Spacing="10" Padding="10, 30">
+
+                <Label Text="Origen del Binding:"/>
+                <Slider WidthRequest="400"
+                        Minimum="0"
+                        Maximum="100"
+                        x:Name="MySlider"
+                        />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

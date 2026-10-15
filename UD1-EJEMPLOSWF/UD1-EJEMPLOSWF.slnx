@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="UD1-EJ1-MOVIES/UD1-EJ1-MOVIES.csproj" Id="3f215583-8a51-4bcf-9ce5-366108640732" />
+  <Project Path="UD1-EJ2-QUIZ/UD1-EJ2-QUIZ.csproj" Id="c97d2ca3-fcae-4b1b-b9cc-51c0a980fdbc" />
+  <Project Path="UD1-EJ3-COLORDIALOG/UD1-EJ3-COLORDIALOG.csproj" Id="5c4c73c2-32d3-44c7-96b0-fe077a1f396f" />
+  <Project Path="UD1-EJ4-SAVEDIALOG/UD1-EJ4-SAVEDIALOG.csproj" Id="efc952ae-bc28-4ff4-aebb-d6c5d40cc650" />
+  <Project Path="UD1-EJ5A-DATABINDING/UD1-EJ5A-DATABINDING.csproj" Id="3f4d47d2-a539-4bdd-8464-f052ad084244" />
+</Solution>

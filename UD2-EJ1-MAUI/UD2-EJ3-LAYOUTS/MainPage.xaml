@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UD2_EJ3_LAYOUTS.MainPage">
+
+    <ScrollView>
+
+        <VerticalStackLayout>
+            <FlexLayout Direction="Row" Wrap="Wrap">
+                <BoxView Color="Blue" WidthRequest="150" HeightRequest="150"/>
+                <BoxView Color="Red" WidthRequest="150" HeightRequest="150"/>
+                <BoxView Color="Green" WidthRequest="150" HeightRequest="150"/>
+                <BoxView Color="Yellow" WidthRequest="150" HeightRequest="150"/>
+            </FlexLayout>
+
+            <Label Text="ABSOLUTE LAYOUT"/>
+
+            <AbsoluteLayout Margin="40">
+                <BoxView Color="Blue"
+                         AbsoluteLayout.LayoutFlags="None"
+                         AbsoluteLayout.LayoutBounds="0, 0, 100, 100" />
+                <BoxView Color="Red"
+                         AbsoluteLayout.LayoutFlags="None"
+                         AbsoluteLayout.LayoutBounds="100, 0, 100, 100"/>
+                <BoxView Color="Green"
+                         AbsoluteLayout.LayoutFlags="None"
+                         AbsoluteLayout.LayoutBounds="0, 100, 100, 100"/>
+                <BoxView Color="Yellow"
+                         AbsoluteLayout.LayoutFlags="None"
+                         AbsoluteLayout.LayoutBounds="100, 100, 100, 100" />
+            </AbsoluteLayout>
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

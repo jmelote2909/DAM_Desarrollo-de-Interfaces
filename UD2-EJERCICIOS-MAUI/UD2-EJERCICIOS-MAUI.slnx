@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="NET-MAUI-EJ01-COLOR-MAKER/NET-MAUI-EJ01-COLOR-MAKER.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

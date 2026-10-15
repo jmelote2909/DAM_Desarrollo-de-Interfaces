@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ01_COLOR_MAKER.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="ColorLayout"
+            Padding="30,0"
+            Spacing="25">
+
+            <Border StrokeShape="RoundRectangle 10" BackgroundColor="White">
+
+                <VerticalStackLayout Padding="10" Spacing="10">
+                    
+                    <Label Text="COLOR MAKER"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Red"
+                           FontSize="12"/>
+
+                    <Slider x:Name="SldRed" ValueChanged="Slider_ValueChanged" Minimum="0" Maximum="255" Value="255"/>
+
+                    <Label Text="Green"
+                           FontSize="12"/>
+
+                    <Slider x:Name="SldGreen" ValueChanged="Slider_ValueChanged" Minimum="0" Maximum="255" Value="255"/>
+                    
+                    <Label Text="Blue"
+                           FontSize="12"/>
+
+                    <Slider x:Name="SldBlue" ValueChanged="Slider_ValueChanged" Minimum="0" Maximum="255" Value="255"/>
+
+                    <Border StrokeShape="RoundRectangle 25" HeightRequest="60" WidthRequest="200">
+
+                        <Label x:Name="LblHexColor" Text="Hex Color: " HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+
+                    </Border>
+
+                    <Button x:Name="BtnRC" TextColor="Black" Text="Color aleatorio" Clicked="RandomColor_Clicked"/>
+                    
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

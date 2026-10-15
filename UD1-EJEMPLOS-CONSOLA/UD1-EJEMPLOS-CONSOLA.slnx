@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="UD1-EJ1-ARRAY/UD1-EJ1-ARRAY.csproj" Id="dbff61dd-0c47-4d07-9659-8addb04b08c1" />
+  <Project Path="UD1-EJ2-CLASE/UD1-EJ2-CLASE.csproj" Id="f50ef47e-ccd9-4dde-8517-426979267c2a" />
+  <Project Path="UD1-EJ3-HERENCIA/UD1-EJ3-HERENCIA.csproj" Id="2df7b7f2-4fff-41a0-bdfd-0e639e302cb5" />
+  <Project Path="UD1-EJ4-INTERFACES/UD1-EJ4-INTERFACES.csproj" Id="545e026d-ccd5-4a74-bd23-f2959ad1e962" />
+  <Project Path="UD1-EJ5-EXCEPCIONES/UD1-EJ5-EXCEPCIONES.csproj" Id="3f264542-7e33-4fad-bc9c-186cf90db5e9" />
+  <Project Path="UD1-EJ6-LISTAS/UD1-EJ6-LISTAS.csproj" Id="207f3fdd-30b4-4085-b9ec-f62056f4c58d" />
+</Solution>

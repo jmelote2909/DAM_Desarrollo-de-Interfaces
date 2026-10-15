@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="UD2-EJ2-CONTROLES/UD2-EJ2-CONTROLES.csproj" Id="e311e789-d83f-406b-a24a-1e33e9039ddd">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="UD2-EJ3-LAYOUTS/UD2-EJ3-LAYOUTS.csproj" Id="bf115392-009e-4d38-a9f9-2fd3cf09ef0f" />
+  <Project Path="UD2-EJ4-BINDING/UD2-EJ4-BINDING.csproj" Id="48336f27-99df-4f4d-91c8-ed4d9a114c52" />
+  <Project Path="UD2-EJ5-INOTIFYPROPERTYCHANGED/UD2-EJ5-INOTIFYPROPERTYCHANGED.csproj" Id="b14b842e-ca0c-4ff9-9802-cd4c2a8869ff" />
+  <Project Path="UD2-EJEMPLO-MAUI/UD2-EJ1-MAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
