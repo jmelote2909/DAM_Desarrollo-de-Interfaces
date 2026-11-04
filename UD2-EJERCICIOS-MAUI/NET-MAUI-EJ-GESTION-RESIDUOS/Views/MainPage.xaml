@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ_GESTION_RESIDUOS.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="4" Spacing="0">
+            <Border Margin="10,5" Padding="15" BackgroundColor="#FF7A50" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="12" ColumnSpacing="10">
+                    <Label Text="Nombre Residuo:" VerticalOptions="Center" />
+                    <Entry x:Name="entryName" Grid.Column="1" Placeholder="Nombre" />
+
+                    <Label Text="Tipo Residuo:" Grid.Row="1" VerticalOptions="Center" />
+                    <Entry x:Name="entryType" Grid.Row="1" Grid.Column="1" Placeholder="Tipo" />
+
+                    <Label Text="Tipo Cantidad:" Grid.Row="2" VerticalOptions="Center" />
+                    <HorizontalStackLayout Grid.Row="2" Grid.Column="1">
+                        <Label x:Name="lblCantidad" Text="1" VerticalOptions="Center" />
+                        <Stepper x:Name="stepperCantidad" Minimum="1" Maximum="10" Increment="1" ValueChanged="Stepper_ValueChanged" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <Button Text="Agregar Residuo" Margin="10,5" BackgroundColor="#512BD4" Clicked="BtnAgregar_Clicked" />
+            <Button Text="Eliminar Residuo" Margin="10,5" BackgroundColor="#512BD4" Clicked="BtnEliminar_Clicked" />
+
+            <Label Text="LISTADO DE RESIDUOS" FontSize="18" FontAttributes="Bold" Margin="10,10,10,5" />
+
+            <CollectionView x:Name="collectionResiduos" Margin="10,0" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" BackgroundColor="#75F0D1" ColumnDefinitions="1.3*,1.3*,0.6*">
+                            <Label Text="{Binding name}" />
+                            <Label Text="{Binding type}" Grid.Column="1" />
+                            <Label Text="{Binding quantity}" Grid.Column="2" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="lblTotal" Text="Total de Residuos: 0" FontSize="16" HorizontalOptions="Center" Margin="10,15" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

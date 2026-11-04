@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ_PIZZERIA.Views.PizzaSelector"
+             Title="Seleccionar Tipo Pizza"
+             BackgroundColor="Beige">
+    <VerticalStackLayout BackgroundColor="Beige">
+        <Image Source="pizza.png" HeightRequest="200" WidthRequest="200" Margin="0,20,0,20" HorizontalOptions="Center"/>
+        <Label Text="Bienvenido a la pizzería" Margin="20,0" FontSize="20" FontAttributes="Bold"/>
+        <Label Text="Tipo de Pizza" Margin="20,0" FontSize="16" FontAttributes="Bold"/>
+        <Picker x:Name="pckPizzaType" Margin="20,0" Title="Selecciona una pizza">
+            <Picker.Items>
+                <x:String>Margarita</x:String>
+                <x:String>Pepperoni</x:String>
+                <x:String>Cuatro Quesos</x:String>
+            </Picker.Items>
+        </Picker>
+        <Label x:Name="lblQuantity" Text="Cantidad: 1" Margin="20,0"/>
+        <Slider x:Name="sldQuantity" Margin="20,0" Minimum="1" Maximum="10" Value="1" ValueChanged="Quantity_ValueChanged"/>
+        <Button Text="Siguiente" Margin="20,0" Clicked="NextButton_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

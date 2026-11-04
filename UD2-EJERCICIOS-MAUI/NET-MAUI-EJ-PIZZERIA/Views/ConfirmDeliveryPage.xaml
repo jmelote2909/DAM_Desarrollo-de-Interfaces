@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ_PIZZERIA.Views.ConfirmDeliveryPage"
+             Title="Confirmar tu Pedido">
+    <VerticalStackLayout Padding="20" Spacing="12" BackgroundColor="Beige">
+        
+        <Image Source="pizza.png" HeightRequest="200" WidthRequest="200" Margin="0,20,0,20" HorizontalOptions="Center"/>
+        <Label Text="Revisa tu pedido" FontSize="22" FontAttributes="Bold"/>
+        <Label Text="Fecha de entrega de la Pizza:" FontAttributes="Bold"/>
+        <DatePicker x:Name="datePicker" Margin="20,0"/>
+        <HorizontalStackLayout>
+            <Button Text="Volver" Margin="20,0" Clicked="BackButton_Clicked"/>
+            <Button Text="Confirmar" Margin="20,0" Clicked="ConfirmButton_Clicked"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

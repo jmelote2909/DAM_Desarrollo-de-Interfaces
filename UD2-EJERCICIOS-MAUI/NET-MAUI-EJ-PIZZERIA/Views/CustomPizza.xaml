@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ_PIZZERIA.Views.CustomPizza"
+             Title="Personalizar tu Pizza">
+    <VerticalStackLayout BackgroundColor="Beige">
+        <Image Source="custom_pizza.png" HeightRequest="200" WidthRequest="200" Margin="0,20,0,20" HorizontalOptions="Center"/>
+        <Label Text="Ingredientes adicionales" Margin="20,0" FontSize="20"/>
+
+        <HorizontalStackLayout>
+            <CheckBox Margin="20,0" x:Name="chkExtraQueso"/>
+            <Label Margin="20,0" Text="Queso Extra"/>
+        </HorizontalStackLayout>
+        
+        <HorizontalStackLayout>
+            <CheckBox Margin="20,0" x:Name="chkJamon"/>
+            <Label Margin="20,0" Text="Jamón"/>
+        </HorizontalStackLayout>
+        
+        <HorizontalStackLayout>
+            <CheckBox Margin="20,0" x:Name="chkChampinones"/>
+            <Label Margin="20,0" Text="Champiñones"/>
+        </HorizontalStackLayout>
+        
+        <HorizontalStackLayout>
+            <CheckBox Margin="20,0" x:Name="chkAceitunas"/>
+            <Label Margin="20,0" Text="Aceitunas"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <CheckBox Margin="20,0" x:Name="chkPimientos"/>
+            <Label Margin="20,0" Text="Pimientos"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <Button Margin="20,0" Text="Volver" Clicked="BackButton_Clicked"/>
+            <Button Margin="20,0" Text="Siguiente" Clicked="NextButton_Clicked"/>
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+</ContentPage>

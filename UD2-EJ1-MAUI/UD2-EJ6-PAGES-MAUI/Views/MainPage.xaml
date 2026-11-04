@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UD2_EJ6_PAGES_MAUI.MainPage"
+             Title="TALLER LUCENA CAR">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="5">
+
+            <Label Text="NEUMATICOS" FontSize="Large" />
+            <ImageButton Source="neumaticos.png" Aspect="AspectFit" x:Name="IBbtTire"
+                         Clicked="IBbtTire_Clicked"/>
+            
+            <Label Text="PEDIR CITA" FontSize="Large" />
+            <ImageButton Source="cita.jpg" Aspect="AspectFit" x:Name="IBbtDate"
+                         Clicked="IBbtDate_Clicked"/>
+
+            <Label Text="CONTACTO" FontSize="Large" />
+            <ImageButton Source="contacto.png" Aspect="AspectFit" x:Name="IBbtContact"
+                         Clicked="IBbtContact_Clicked"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

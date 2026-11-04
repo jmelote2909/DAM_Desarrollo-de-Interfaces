@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PRUEBA_EXM_NET_MAUI.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label Text="Mis deberes" FontSize="18" FontAttributes="Bold" />
+
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Image Source="papel.png" VerticalOptions="Center" WidthRequest="50"/>
+                <Label Text="Agenda de deberes" VerticalOptions="Center" FontSize="30" TextColor="Blue"/>
+            </HorizontalStackLayout>
+
+            <Entry x:Name="txtDescripcion" Placeholder="¿Qué tienes que hacer?"/>
+
+            <Picker x:Name="pckAsignatura" Title="Selecciona una asignatura">
+                <Picker.Items>
+                    <x:String>Desarrollo de Interfaces</x:String>
+                    <x:String>Programación</x:String>
+                    <x:String>Acceso a Datos</x:String>
+                    <x:String>Entornos de Desarrollo</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <HorizontalStackLayout>
+                <Label Text="Fecha de entrega: "/>
+                <DatePicker x:Name="dpFecha" />
+            </HorizontalStackLayout>
+            
+            <Button x:Name="btnAddTask" Clicked="btnAddTask_Clicked" Text="Añadir tarea" BackgroundColor="Blue" TextColor="White"/>
+            
+            <Label x:Name="lblTareasPendientes" Text="Tareas pendientes: 0" FontSize="18" FontAttributes="Bold" Margin="10,10,10,5" />
+
+            <CollectionView x:Name="collectionTareas" Margin="10,0" SelectionMode="Single" HeightRequest="300" SelectionChanged="collectionTareas_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,5" Padding="8" BackgroundColor="#E1F2FC" Stroke="#A9D7EF" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding descripcion}" FontAttributes="Bold" FontSize="14" TextColor="#222222" />
+                                <Label Text="{Binding asignatura}" FontSize="13" TextColor="#555555" />
+                                <Label Text="{Binding fecha, StringFormat='Entrega: {0}'}" FontSize="12" TextColor="#D96B6B" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
