@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="NET-MAUI-EJ-APP-BANCO/NET-MAUI-EJ-APP-BANCO.csproj" Id="6700f724-292c-45ce-a1a6-9dd2b726e42d">
+    <Deploy Solution="Debug|*" />
+  </Project>
   <Project Path="NET-MAUI-EJ-GESTION-RESIDUOS/NET-MAUI-EJ-GESTION-RESIDUOS.csproj" Id="23c8f321-c310-4a08-af1a-0e238e46db96">
     <Deploy Solution="Debug|*" />
   </Project>

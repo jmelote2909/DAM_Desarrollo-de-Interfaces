@@ -16,5 +16,19 @@ namespace UD1_EJERCICIOWF_03
         {
             InitializeComponent();
         }
+
+        private void lkLblClientesGimnasio_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            //IR A LA PANTALLA DE CLIENTES
+            ClientesForm clientesForm = new ClientesForm();
+            clientesForm.ShowDialog();
+        }
+
+        private void lkLblActs_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            //IR A LA PANTALLA DE ACTIVIDADES
+            ActividadesForm actividadesForm = new ActividadesForm();
+            actividadesForm.ShowDialog();
+        }
     }
 }

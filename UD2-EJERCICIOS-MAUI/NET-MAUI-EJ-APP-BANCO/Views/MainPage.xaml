@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NET_MAUI_EJ_APP_BANCO.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="50">
+
+                <Border Grid.Row="0"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="20">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Image Grid.Column="0" Source="perfil.png" HeightRequest="50" WidthRequest="50" Margin="5"/>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Total Balance:" FontSize="18" TextColor="Black"/>
+                            <Label Text="$ 40.000" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                        <Image Grid.Column="2" Source="movil.png" HeightRequest="50" WidthRequest="50"/>
+                    </Grid>
+
+                </Border>
+
+                <Image Grid.Row="1" Source="tarjeta.png" Aspect="AspectFit" HeightRequest="150" Margin="0,15"/>
+
+                <Border Grid.Row="2"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="20">
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+
+                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Image Source="deposito.png" HeightRequest="50" WidthRequest="50"/>
+                            <Label Text="Depósito" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Image Source="retirada.png" HeightRequest="50" WidthRequest="50"/>
+                            <Label Text="Retirada" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Image Source="transferencia.png" HeightRequest="50" WidthRequest="50"/>
+                            <Label Text="Transferencia" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </Border>
+
+                <Border Grid.Row="3"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="20">
+
+                    <CollectionView x:Name="collectionOperaciones" Margin="10,0" SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}" TextColor="Black" Padding="0,10"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </Border>
+
+            </Grid>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
