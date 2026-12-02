@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LIBCRUDMAUI.ViewCRUD">
+    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8"
+                           BackgroundColor="BurlyWood">
+        <Button x:Name="AddButton"
+                Text="Añadir"
+                BackgroundColor="Green"
+                TextColor="White"
+                Clicked="AddButton_Clicked"/>
+        
+        <Button x:Name="ModifyButton"
+                Text="Modificar"
+                BackgroundColor="Blue"
+                TextColor="White"/>
+        
+        <Button x:Name="DeleteButton"
+                Text="Eliminar"
+                BackgroundColor="Red"
+                TextColor="White"/>
+
+    </HorizontalStackLayout>
+</ContentView>

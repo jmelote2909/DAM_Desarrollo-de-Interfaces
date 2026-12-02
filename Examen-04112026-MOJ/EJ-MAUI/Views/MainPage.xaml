@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EJ_MAUI.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Image Source="pizza.png" HeightRequest="100"/>
+
+            <Label Text="Configurador de Pizza" TextColor="Red" FontSize="30"/>
+
+            <BoxView Color="Yellow" HeightRequest="2"/>
+
+            <Label Text="Selecciona el tamaño: " />
+
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbPeq" Content="Pequeña (8€)" Value="0" GroupName="chkTamaño" CheckedChanged="rbPeq_CheckedChanged"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbMed" Content="Mediana (12€)" Value="1" GroupName="chkTamaño" CheckedChanged="rbMed_CheckedChanged"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbGra" Content="Grande (16€)" Value="2" GroupName="chkTamaño" CheckedChanged="rbGra_CheckedChanged"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Ingredientes adicionales (+€1.50 c/u):" />
+
+            <HorizontalStackLayout>
+                <CheckBox Margin="20,0" x:Name="chkJamon" CheckedChanged="chkJamon_CheckedChanged"/>
+                <Label Margin="20,0" Text="Jamón"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <CheckBox Margin="20,0" x:Name="chkChampinones" CheckedChanged="chkChampinones_CheckedChanged"/>
+                <Label Margin="20,0" Text="Champiñones"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <CheckBox Margin="20,0" x:Name="chkAceitunas" CheckedChanged="chkAceitunas_CheckedChanged"/>
+                <Label Margin="20,0" Text="Aceitunas"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <CheckBox Margin="20,0" x:Name="chkPiña" CheckedChanged="chkPiña_CheckedChanged"/>
+                <Label Margin="20,0" Text="Piña"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Cantidad de pizzas: "/>
+
+            <Slider x:Name="sldCantidad" Margin="20,0" Minimum="1" Maximum="10" Value="1" ValueChanged="sldCantidad_ValueChanged"/>
+
+            <Label x:Name="lblCantPizzas" Text="1 pizza/s"/>
+
+            <HorizontalStackLayout Spacing="15">
+                <Switch x:Name="sldDomi" IsToggled="False" Toggled="sldDomi_Toggled"/>
+                <Image Source="entrega.png" HeightRequest="30"/>
+                <Label Text="Servicio a domicilio (+€3.00)" />
+            </HorizontalStackLayout>
+
+            <BoxView Color="Yellow" HeightRequest="2"/>
+
+            <Border Stroke="Orange" StrokeThickness="2" >
+                <VerticalStackLayout>
+                    <Label x:Name="lblBase" Text="Precio base: €0.00" />
+                    <Label x:Name="lblIngre" Text="Ingredientes: €0.00" />
+                    <Label x:Name="lblDeliv" Text="Delivery: €0.00" />
+                    <Label x:Name="lblCantidad" Text="Cantidad: x1" />
+                    <BoxView Color="Orange" HeightRequest="2"/>
+                    <Label x:Name="lblTotal" Text="TOTAL: €0.00" FontSize="25" TextColor="Red"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="btnConfirmar" ImageSource="carrito_de_compras.png" HeightRequest="30" Text="CONFIRMAR PEDIDO" BackgroundColor="Orange" Clicked="btnConfirmar_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

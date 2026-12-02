@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EJ-MAUI/EJ-MAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="EJ-WF/EJ-WF.csproj" Id="19794dfb-19cf-459b-a5e6-09579011ce79" />
+</Solution>

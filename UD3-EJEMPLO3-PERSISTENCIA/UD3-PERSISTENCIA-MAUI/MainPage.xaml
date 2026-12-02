@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UD3_PERSISTENCIA_MAUI.MainPage">
+
+    <ScrollView>
+
+        <Grid BackgroundColor="LightBlue" Padding="20" 
+              RowDefinitions="Auto" ColumnDefinitions="*">
+            <Border Stroke="Brown" StrokeThickness="2" StrokeShape="RoundRectangle 10" BackgroundColor="White">
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="AGENCIA DE VIAJES"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           FontSize="Medium"
+                           Margin="0,20,0,30"
+                           TextColor="Black"/>
+                    
+                    <!-- NOMBRE DEL CLIENTE-->
+                    <Label Text="NOMBRE: "
+                           FontSize="Small"
+                           TextColor="Black"/>
+
+                    <Entry x:Name="entryClient" Placeholder="Nombre Cliente" PlaceholderColor="Orange" BackgroundColor="LightGrey"/>
+
+                    <!-- EMAIL DEL CLIENTE-->
+                    <Label Text="CORREO ELECTRÓNICO: "
+                           FontSize="Small"
+                           TextColor="Black"/>
+
+                    <Entry x:Name="entryEmail" Placeholder="Email Cliente" Keyboard="Email" PlaceholderColor="Orange" BackgroundColor="LightGrey"/>
+                    <!-- DESTINO -->
+                    <Label Text="DESTINO: "
+                           FontSize="Small"
+                           TextColor="Black"/>
+
+                    <Picker x:Name="pickerDestiny">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Playa</x:String>
+                                <x:String>Montaña</x:String>
+                                <x:String>Ciudad</x:String>
+                                <x:String>Aventura</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    
+                    <!-- PRESUPUESTO  DEL VIAJE -->
+                    <Label Text="PRESUPUESTO" FontSize="Small" TextColor="Black"/>
+                    <Entry x:Name="entryBudget" Placeholder="500" Keyboard="Numeric" PlaceholderColor="Orange" BackgroundColor="LightGrey"/>
+                    
+                    <!-- BOTONES PARA GUARDAR Y CARGAR CONFIGURACION -->
+                    <Button x:Name="btnSave" Text="Guardar" BackgroundColor="Green" TextColor="White" Margin="0,35,0,0" Clicked="btnSave_Clicked"/>
+                    <Button x:Name="btnLoad" Text="Cargar" BackgroundColor="Blue" TextColor="White" Margin="0,10,0,0" Clicked="btnLoad_Clicked"/>
+                    <Button x:Name="btnDelete" Text="Borrar" BackgroundColor="DarkRed" TextColor="White" Margin="0,10,0,0" Clicked="btnDelete_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        
+    </ScrollView>
+
+</ContentPage>

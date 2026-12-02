@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TRABAJO_POR_PAREJAS_EJ3.MainPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0">
+
+            <!-- Título y Subtítulo de Criterio -->
+            <VerticalStackLayout Padding="24, 18, 24, 8" Spacing="4">
+                <Label Text="Detección de Gestos&#10;Corporales"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#1C1B1F"
+                       LineHeight="1.15" />
+
+                <Label Text="Criterio e) - Detección de partes del cuerpo"
+                       FontSize="11"
+                       TextColor="#757575" />
+            </VerticalStackLayout>
+
+            <!-- Área de Captura con HybridWebView + MediaPipe Real -->
+            <Border Margin="24, 6, 24, 16"
+                    BackgroundColor="Black"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 4"
+                    HeightRequest="280">
+                <HybridWebView x:Name="GestureWebView"
+                               RawMessageReceived="OnHybridRawMessageReceived"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill" />
+            </Border>
+
+            <!-- Botón Principal: Capturar y Detectar Gesto (Cámara MediaPicker) -->
+            <Button x:Name="BtnCapturar"
+                    Text="Capturar y Detectar Gesto"
+                    Clicked="OnCapturarGestoClicked"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    FontSize="14"
+                    CornerRadius="6"
+                    HeightRequest="46"
+                    Margin="24, 0, 24, 8" />
+
+            <!-- Resultado textual y confianza real de MediaPipe -->
+            <Label x:Name="ResultSummaryLabel"
+                   Text="Pulsa el botón para capturar una foto de tu mano"
+                   FontSize="13"
+                   TextColor="#555555"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="24, 0, 24, 16" />
+
+            <!-- Sección de Gestos Detectables -->
+            <VerticalStackLayout Padding="24, 0, 24, 24" Spacing="12">
+                <Label Text="Gestos Detectables:"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#1C1B1F" />
+
+                <!-- Cuadrícula 2x2 con los 4 gestos reconocibles por MediaPipe -->
+                <Grid ColumnDefinitions="*, *"
+                      RowDefinitions="70, 70"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+
+                    <!-- Gesto 1: Pulgar arriba (Thumb_Up) -->
+                    <Border x:Name="CardPulgarArriba"
+                            Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="#CCCCCC"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6">
+                        <Label Text="Pulgar arriba"
+                               TextColor="White"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Gesto 2: Victoria (Victory) -->
+                    <Border x:Name="CardVictoria"
+                            Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="#CCCCCC"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6">
+                        <Label Text="Victoria"
+                               TextColor="White"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Gesto 3: Palma abierta (Open_Palm) -->
+                    <Border x:Name="CardPalmaAbierta"
+                            Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="#CCCCCC"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6">
+                        <Label Text="Palma abierta"
+                               TextColor="White"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Gesto 4: Puño cerrado (Closed_Fist) -->
+                    <Border x:Name="CardPunoCerrado"
+                            Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="#CCCCCC"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6">
+                        <Label Text="Puño cerrado"
+                               TextColor="White"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                </Grid>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

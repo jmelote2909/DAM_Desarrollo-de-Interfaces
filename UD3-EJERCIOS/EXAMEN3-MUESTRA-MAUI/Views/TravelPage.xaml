@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EXAMEN3_MUESTRA_MAUI.Views.TravelPage"
+             Title="TravelPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10" BackgroundColor="LightCyan">
+            <Label Text="VIAJES SUBBÉTICA" FontSize="28" FontAttributes="Bold" TextColor="#1B4F72"/>
+            
+            <Image Source="portada_viajes.png" HeightRequest="120" Aspect="AspectFill"/>
+            
+            <Picker x:Name="pickerDestiny" Title="Destino" BackgroundColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Roma (300€)</x:String>
+                        <x:String>París (350€)</x:String>
+                        <x:String>Londres (400€)</x:String>
+                        <x:String>Lisboa (250€)</x:String>
+                        <x:String>Berlin (320€)</x:String>
+                        </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Viajeros: " VerticalOptions="Center"/>
+                <Stepper x:Name="stepperTravelers" Minimum="1" Maximum="10" Increment="1" Value="1" ValueChanged="stepperTravelers_ValueChanged"/>
+                <!-- <Label x:Name="lblTravelers" Text="{Binding Source={x:Reference stepperTravelers}, Path=Value}" VerticalOptions="Center"/> -->
+                <Label x:Name="lblStepper" Text="2" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            
+            <Label Text="Extras" FontAttributes="Bold"/>
+
+            <HorizontalStackLayout>
+                <CheckBox x:Name="ChkInsurance"/>
+                <Label Text="Seguro de viaje (+20€/persona)" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <CheckBox x:Name="ChkTourist"/>
+                <Label Text="Guía turística (+15€/persona)" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="Hotel todo incluido (+100€/persona)" VerticalOptions="Center"/>
+                <Switch x:Name="swHotel"/>
+            </HorizontalStackLayout>
+
+            <Button x:Name="btnCalculate" Text="Calcular Presupuesto" TextColor="White" BackgroundColor="#1B4F72" Clicked="btnCalculate_Clicked"/>
+
+            <Border x:Name="panelCost" Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10" BackgroundColor="White" IsVisible="False">
+                <VerticalStackLayout>
+                    <Label Text="Presupuesto:" FontAttributes="Bold"/>
+                    <Label x:Name="lblDestiny" Text="Destino: "/>
+                    <Label x:Name="lblTravelers" Text="Viajeros: "/>
+                    <Label x:Name="lblExtras" Text="Extras: 0€"/>
+                    <Label x:Name="lblTotal" Text="Total: 0€" FontSize="Large" FontAttributes="Bold"/>
+                    <Button x:Name="btnClose" Text="Cerrar" TextColor="White" BackgroundColor="Red" Clicked="btnClose_Clicked"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="btnOffers" Text="Ir a ofertas" TextColor="White" BackgroundColor="Green" Clicked="btnOffers_Clicked"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

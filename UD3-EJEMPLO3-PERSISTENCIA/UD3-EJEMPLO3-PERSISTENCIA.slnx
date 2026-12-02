@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UD3-EJEMPLO3-PERSISTENCIA/UD3-EJEMPLO3-PERSISTENCIA.csproj" Id="b43086b4-fc55-4e0d-8a41-f542fd1370b3" />
+  <Project Path="UD3-PERSISTENCIA-MAUI/UD3-PERSISTENCIA-MAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

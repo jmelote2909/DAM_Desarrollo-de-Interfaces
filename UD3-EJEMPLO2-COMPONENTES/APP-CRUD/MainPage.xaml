@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:btnComponent="clr-namespace:LIBCRUDMAUI;assembly=LIBCRUDMAUI"
+             x:Class="APP_CRUD.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                x:Name="ImgOvni"
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"/>
+
+            <Label Text="EJEMPLO DE UN COMPONENTE VISUAL EN NET MAUI"
+                   FontSize="18"
+                   FontFamily="Arial"
+                   FontAttributes="Bold"/>
+
+            <btnComponent:ViewCRUD x:Name="ButtonsComponent"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
