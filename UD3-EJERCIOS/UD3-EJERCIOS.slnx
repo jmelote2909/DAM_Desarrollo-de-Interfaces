@@ -1,7 +1,9 @@
 <Solution>
+  <Project Path="EXAMEN3-MUESTRA-BIBLIOTECA/EXAMEN3-MUESTRA-BIBLIOTECA.csproj" Id="254dbacc-1650-4e1a-8d5a-b398d8fd84be" />
   <Project Path="EXAMEN3-MUESTRA-MAUI/EXAMEN3-MUESTRA-MAUI.csproj" Id="12b02e4c-1d49-407c-a12c-1c8a633a8798">
     <Deploy Solution="Debug|*" />
   </Project>
+  <Project Path="EXAMEN3-MUESTRA-WF/EXAMEN3-MUESTRA-WF.csproj" Id="cbfb8466-9602-4639-aaa7-ced0b85348e8" />
   <Project Path="UD3-EJ1-BIBLIOTECA/UD3-EJ1-BIBLIOTECA.csproj" Id="63aa438f-1401-4cdf-9cc3-94813b6c184e" />
   <Project Path="UD3-EJ1-WF/UD3-EJ1-WF.csproj" Id="a9ecdb7b-e6a4-48af-a262-a57e28f1dc4f" />
   <Project Path="UD3-EJ2-BIBLIOTECA/UD3-EJ2-BIBLIOTECA.csproj" Id="349aa1ce-09dc-4a48-99f3-e4231913484a" />

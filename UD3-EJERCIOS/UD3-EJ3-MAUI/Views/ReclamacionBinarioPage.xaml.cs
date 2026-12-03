@@ -53,19 +53,18 @@ public partial class ReclamacionBinarioPage : ContentPage
 
     private void GuardarReclamaciones()
     {
-        using (FileStream fs = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
-        using (BinaryWriter writer = new BinaryWriter(fs))
+        FileStream fs = new FileStream(FilePath, FileMode.Create, FileAccess.Write);
+        BinaryWriter writer = new BinaryWriter(fs);
+
+        writer.Write(ReclamacionesBinarias.Count);
+        foreach (Reclamacion r in ReclamacionesBinarias)
         {
-            writer.Write(ReclamacionesBinarias.Count);
-            foreach (Reclamacion r in ReclamacionesBinarias)
-            {
-                writer.Write(r.Nombre);
-                writer.Write(r.Direccion);
-                writer.Write(r.Telefono);
-                writer.Write(r.EsUrgente);
-                writer.Write(r.TipoReclamacion);
-                writer.Write(r.Descripcion);
-            }
+            writer.Write(r.Nombre);
+            writer.Write(r.Direccion);
+            writer.Write(r.Telefono);
+            writer.Write(r.EsUrgente);
+            writer.Write(r.TipoReclamacion);
+            writer.Write(r.Descripcion);
         }
     }
 
@@ -76,26 +75,26 @@ public partial class ReclamacionBinarioPage : ContentPage
             if (File.Exists(FilePath))
             {
                 ReclamacionesBinarias.Clear();
-                using (FileStream fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read))
-                using (BinaryReader reader = new BinaryReader(fs))
+                FileStream fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read);
+                BinaryReader reader = new BinaryReader(fs);
+
+                int cantidad = reader.ReadInt32();
+                for (int i = 0; i < cantidad; i++)
                 {
-                    int cantidad = reader.ReadInt32();
-                    for (int i = 0; i < cantidad; i++)
+                    Reclamacion r = new Reclamacion
                     {
-                        Reclamacion r = new Reclamacion
-                        {
-                            Nombre = reader.ReadString(),
-                            Direccion = reader.ReadString(),
-                            Telefono = reader.ReadString(),
-                            EsUrgente = reader.ReadBoolean(),
-                            TipoReclamacion = reader.ReadString(),
-                            Descripcion = reader.ReadString()
-                        };
-                        ReclamacionesBinarias.Add(r);
-                    }
+                        Nombre = reader.ReadString(),
+                        Direccion = reader.ReadString(),
+                        Telefono = reader.ReadString(),
+                        EsUrgente = reader.ReadBoolean(),
+                        TipoReclamacion = reader.ReadString(),
+                        Descripcion = reader.ReadString()
+                    };
+                    ReclamacionesBinarias.Add(r);
                 }
             }
         }
+
         catch (Exception ex)
         {
             await DisplayAlertAsync("Error", ex.Message, "OK");
