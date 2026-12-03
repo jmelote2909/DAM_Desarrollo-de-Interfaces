@@ -58,7 +58,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button x:Name="btnOffers" Text="Ir a ofertas" TextColor="White" BackgroundColor="Green" Clicked="btnOffers_Clicked"/>
+            <Button x:Name="btnOffers" Text="Ir a ofertas" BackgroundColor="Green" Clicked="btnOffers_Clicked" TextColor="Black"/>
             
         </VerticalStackLayout>
     </ScrollView>

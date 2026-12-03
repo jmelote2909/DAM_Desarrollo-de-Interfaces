@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EXAMEN-BIBLIOTECA/EXAMEN-BIBLIOTECA.csproj" Id="23fa728c-42c8-41dc-b455-a1aeb57c3108" />
+  <Project Path="EXAMEN-MAUI/EXAMEN-MAUI.csproj" />
+  <Project Path="EXAMEN-WF/EXAMEN-WF.csproj" Id="261f9820-d2b6-4c25-ac80-9782751f6e45" />
+</Solution>

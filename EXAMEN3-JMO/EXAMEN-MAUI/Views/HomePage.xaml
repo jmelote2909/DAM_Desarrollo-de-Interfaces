@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EXAMEN_MAUI.Views.HomePage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" BackgroundColor="LawnGreen">
+            <Label Text="MOTOS DEL SUR S.S." FontSize="28" FontAttributes="Bold" TextColor="#1B4F72"/>
+
+            <Image Source="portada_motos.jpg" HeightRequest="120" Aspect="AspectFill"/>
+
+            <Label Text="¿Cual es tu proxima moto?"/>
+
+            <Picker x:Name="pickerMarca" Title="Marca y Modelo" BackgroundColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>HONDA CB500F</x:String>
+                        <x:String>YAMAHA MT-07</x:String>
+                        <x:String>KAWASAKI NINJA 400</x:String>
+                        <x:String>SUZUKI GSX-S750</x:String>
+                        <x:String>BMW S1000RR</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Picker x:Name="pickerProvincia" Title="Provincia" BackgroundColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Malaga</x:String>
+                        <x:String>Sevilla</x:String>
+                        <x:String>Granada</x:String>
+                        <x:String>Cordoba</x:String>
+                        <x:String>Cadiz</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Tipo de Motor"/>
+
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbG" Content="gasolina" GroupName="gnTipoMotor" Value="gasolina" />
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbE" Content="electrica" GroupName="gnTipoMotor" Value="electrica"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <RadioButton x:Name="rbH" Content="hibrida" GroupName="gnTipoMotor" Value="hibrida" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="btnMostrar" Text="Mostrar Datos Moto" Clicked="btnMostrar_Clicked"/>
+
+            <Border x:Name="borderDatos" Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10" BackgroundColor="White" IsVisible="False">
+                <VerticalStackLayout>
+                    <Label Text="Datos seleccionados" FontAttributes="Bold"/>
+
+                    <Label x:Name="lblModeloRes" Text="Modelo: "/>
+                    <Label x:Name="lblProvinciaRes" Text="Provincia: "/>
+                    <Label x:Name="lblTipoRes" Text="Tipo de motor: "/>
+
+                    <Button x:Name="btnCerrar" Text="Cerrar" Clicked="btnCerrar_Clicked" BackgroundColor="Red"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="btnVender" Text="Ir a vender" BackgroundColor="Green" Clicked="btnVender_Clicked"/>
+
+            <Button x:Name="btnContacto" Text="Ir a contacto" BackgroundColor="Yellow" Clicked="btnContacto_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

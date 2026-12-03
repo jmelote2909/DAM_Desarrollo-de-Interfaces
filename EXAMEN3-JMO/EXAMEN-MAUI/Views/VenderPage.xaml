@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EXAMEN_MAUI.Views.VenderPage"
+             Title="VenderPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" BackgroundColor="LightCoral">
+
+            <Label Text="Listado de Motos a la venta" FontSize="28" FontAttributes="Bold" TextColor="#1B4F72"/>
+
+            <CarouselView ItemsSource="{Binding ListMotos}"
+              BackgroundColor="White"
+              IndicatorView="MyIndicatorView"
+              CurrentItem="{Binding SelectedMoto}">
+
+                <CarouselView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Moto">
+                        <Border StrokeShape="RoundRectangle 10" StrokeThickness="2" BackgroundColor="Orange">
+                            <StackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding NameMoto}"/>
+                                <Image Source="{Binding ImageMoto}" WidthRequest="200" HeightRequest="200"/>
+
+                                <!--F2 para poner decimales-->
+                                <Label Text="{Binding PriceMoto, StringFormat='Precio: {0} €'}"/>
+                            </StackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+
+            </CarouselView>
+
+            <Button x:Name="btnSeleccionar" Text="Seleccionar Moto" Clicked="btnSeleccionar_Clicked"/>
+
+            <Button x:Name="btnVolver" Text="Volver" BackgroundColor="Gray" Clicked="btnVolver_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
