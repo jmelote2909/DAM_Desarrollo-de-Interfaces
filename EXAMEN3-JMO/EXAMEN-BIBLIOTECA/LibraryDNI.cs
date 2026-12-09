@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -13,39 +13,46 @@ namespace EXAMEN_BIBLIOTECA
     public partial class LibraryDNI: UserControl
     {
 
-        public string dni = "";
+        public string dni { get; private set; } = "";
         public LibraryDNI()
         {
             InitializeComponent();
             cbLetra.Enabled = false;
+            txtDNI.TextChanged += TxtDNI_TextChanged;
+        }
+
+        private void TxtDNI_TextChanged(object sender, EventArgs e)
+        {
+            dni = "";
+            cbLetra.SelectedIndex = -1;
         }
 
         private void btnCalcularLetra_Click(object sender, EventArgs e)
         {
             if (txtDNI.Text.Length != 8)
             {
-                MessageBox.Show("Tiene que tener mas de 8 dígitos", "Error", MessageBoxButtons.OK);
+                dni = "";
+                cbLetra.SelectedIndex = -1;
+                MessageBox.Show("Tiene que tener exactamente 8 dígitos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            else
+
+            foreach (char c in txtDNI.Text)
             {
-
-                foreach (char c in txtDNI.Text)
+                if (!char.IsDigit(c))
                 {
-                    if (!char.IsDigit(c))
-                    {
-                        MessageBox.Show("No puede haber nada mas que no sea dígitos", "Error", MessageBoxButtons.OK);
-                        return;
-                    }
+                    dni = "";
+                    cbLetra.SelectedIndex = -1;
+                    MessageBox.Show("No puede haber nada que no sean dígitos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
-
-                UInt64 n = UInt64.Parse(txtDNI.Text);
-                var restoDouble = n % 23;
-                int restoInt = (int)restoDouble;
-                cbLetra.SelectedIndex = restoInt;
-
-                dni = "" + n + cbLetra.SelectedItem;
-
             }
+
+            UInt64 n = UInt64.Parse(txtDNI.Text);
+            int restoInt = (int)(n % 23);
+            cbLetra.SelectedIndex = restoInt;
+
+            dni = txtDNI.Text + cbLetra.SelectedItem;
         }
     }
 }

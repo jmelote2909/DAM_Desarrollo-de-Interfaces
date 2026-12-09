@@ -9,13 +9,17 @@ public partial class ContactoPage : ContentPage
 
     private async void btnEnviar_Clicked(object sender, EventArgs e)
     {
-        if (entryCorreo.Text == null || entryNombre.Text == null || editorMensaje.Text == null)
+        if (string.IsNullOrWhiteSpace(entryCorreo.Text) || string.IsNullOrWhiteSpace(entryNombre.Text) || string.IsNullOrWhiteSpace(editorMensaje.Text))
         {
             await DisplayAlertAsync("Error", "Faltan campos por rellenar", "OK");
         }
+        else if (!entryCorreo.Text.Contains('@') || !entryCorreo.Text.Contains('.'))
+        {
+            await DisplayAlertAsync("Error", "Introduce un correo electrónico válido", "OK");
+        }
         else
         {
-            await DisplayAlertAsync("Enviado", $"Gracias {entryNombre.Text}, hemos recibido tu mensaje. Te contactaremos prointo", "OK");
+            await DisplayAlertAsync("Enviado", $"Gracias {entryNombre.Text.Trim()}, hemos recibido tu mensaje. Te contactaremos pronto", "OK");
             entryCorreo.Text = "";
             entryNombre.Text = "";
             editorMensaje.Text = "";

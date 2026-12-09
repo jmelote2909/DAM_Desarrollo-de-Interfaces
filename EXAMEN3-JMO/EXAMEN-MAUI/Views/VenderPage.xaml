@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:EXAMEN_MAUI.Models"
              x:Class="EXAMEN_MAUI.Views.VenderPage"
              Title="VenderPage">
     <ScrollView>
@@ -9,25 +10,31 @@
             <Label Text="Listado de Motos a la venta" FontSize="28" FontAttributes="Bold" TextColor="#1B4F72"/>
 
             <CarouselView ItemsSource="{Binding ListMotos}"
+              HeightRequest="300"
               BackgroundColor="White"
               IndicatorView="MyIndicatorView"
               CurrentItem="{Binding SelectedMoto}">
 
                 <CarouselView.ItemTemplate>
                     <DataTemplate x:DataType="models:Moto">
-                        <Border StrokeShape="RoundRectangle 10" StrokeThickness="2" BackgroundColor="Orange">
-                            <StackLayout HorizontalOptions="Center">
-                                <Label Text="{Binding NameMoto}"/>
-                                <Image Source="{Binding ImageMoto}" WidthRequest="200" HeightRequest="200"/>
+                        <Border StrokeShape="RoundRectangle 10" StrokeThickness="2" BackgroundColor="Orange" Padding="10">
+                            <StackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label Text="{Binding NameMoto}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                <Image Source="{Binding ImageMoto}" WidthRequest="200" HeightRequest="180" Aspect="AspectFit"/>
 
                                 <!--F2 para poner decimales-->
-                                <Label Text="{Binding PriceMoto, StringFormat='Precio: {0} €'}"/>
+                                <Label Text="{Binding PriceMoto, StringFormat='Precio: {0:F2} €'}" FontSize="16" HorizontalOptions="Center"/>
                             </StackLayout>
                         </Border>
                     </DataTemplate>
                 </CarouselView.ItemTemplate>
 
             </CarouselView>
+
+            <IndicatorView x:Name="MyIndicatorView"
+                           HorizontalOptions="Center"
+                           IndicatorColor="LightGray"
+                           SelectedIndicatorColor="#1B4F72" />
 
             <Button x:Name="btnSeleccionar" Text="Seleccionar Moto" Clicked="btnSeleccionar_Clicked"/>
 

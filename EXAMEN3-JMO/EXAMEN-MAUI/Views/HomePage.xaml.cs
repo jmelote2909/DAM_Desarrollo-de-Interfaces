@@ -48,11 +48,11 @@ public partial class HomePage : ContentPage
 
     private async void btnContacto_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new VenderPage());
+        await Navigation.PushAsync(new ContactoPage());
     }
 
     private async void btnVender_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new ContactoPage());
+        await Navigation.PushAsync(new VenderPage());
     }
 }

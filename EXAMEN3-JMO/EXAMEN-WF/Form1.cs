@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +20,12 @@ namespace EXAMEN_WF
 
         private void btnMostrarDNI_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(libraryDNI1.dni))
+            {
+                MessageBox.Show("Primero debes introducir un DNI válido y calcular su letra.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             lblDNI.Text = libraryDNI1.dni;
             gbDNI.Visible = true;
         }

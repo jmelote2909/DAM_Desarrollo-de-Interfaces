@@ -1,4 +1,4 @@
-﻿namespace EXAMEN_WF
+namespace EXAMEN_WF
 {
     partial class Form1
     {
@@ -124,7 +124,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.libraryDNI1);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "Gimnasio del Patronato de Deportes";
             this.gbDNI.ResumeLayout(false);
             this.gbDNI.PerformLayout();
             this.ResumeLayout(false);
