@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Descripción General del Proyecto
+## 1. Descripción General del Proyecto
 
 Esta aplicación móvil desarrollada en **.NET MAUI** implementa una **Interfaz Natural de Usuario (NUI)** real orientada a la **Detección Corporal** (*Criterio e - Detección de partes del cuerpo*).
 
@@ -23,7 +23,7 @@ A diferencia de una simulación estática, la aplicación utiliza la **cámara r
 
 ---
 
-## 🏛️ 2. Arquitectura de Página Única (XAML + Code-Behind)
+## 2. Arquitectura de Página Única (XAML + Code-Behind)
 
 Cumpliendo la pauta del trabajo, toda la interfaz y la lógica principal de la aplicación residen en **una única página XAML con su archivo code-behind**:
 
@@ -34,7 +34,7 @@ Cumpliendo la pauta del trabajo, toda la interfaz y la lógica principal de la a
 
 ---
 
-## 🎨 3. Comprensión y Explicación de los Elementos de la Interfaz en XAML (`MainPage.xaml`)
+## 3. Comprensión y Explicación de los Elementos de la Interfaz en XAML (`MainPage.xaml`)
 
 | Elemento XAML | Qué es (Comprensión) | Uso en nuestra aplicación (Explicación) |
 | :--- | :--- | :--- |
@@ -49,7 +49,7 @@ Cumpliendo la pauta del trabajo, toda la interfaz y la lógica principal de la a
 
 ---
 
-## 🔬 4. APIs Investigadas y Utilizadas en el Proyecto
+## 4. APIs Investigadas y Utilizadas en el Proyecto
 
 Para implementar la detección corporal real sin necesidad de servidores externos ni API Keys:
 
@@ -71,7 +71,7 @@ Para implementar la detección corporal real sin necesidad de servidores externo
 
 ---
 
-## 💻 5. Comprensión de las Variables y Objetos del Code-Behind (`MainPage.xaml.cs`)
+## 5. Comprensión de las Variables y Objetos del Code-Behind (`MainPage.xaml.cs`)
 
 ### Campos de la clase `MainPage`
 | Variable / Campo | Tipo | Comprensión y función |
@@ -106,7 +106,7 @@ Para implementar la detección corporal real sin necesidad de servidores externo
 
 ---
 
-## 🛠️ 7. Manejadores de Eventos y Flujo en la App
+## 7. Manejadores de Eventos y Flujo en la App
 
 1. **`OnCapturarGestoClicked(object? sender, EventArgs e)`** *(Manejador de `Clicked`)*
    - Comprueba `_isDetecting` y deshabilita `BtnCapturar`.
@@ -127,14 +127,10 @@ Para implementar la detección corporal real sin necesidad de servidores externo
 
 ---
 
-## 🚀 8. Compilación y Ejecución
+## 8. Compilación y Ejecución en Visual Studio
 
-### Android (Dispositivo físico recomendado):
-```powershell
-dotnet build .\TRABAJO-POR-PAREJAS-EJ3\TRABAJO-POR-PAREJAS-EJ3.csproj -f net10.0-android
-```
-
-### Windows:
-```powershell
-dotnet build .\TRABAJO-POR-PAREJAS-EJ3\TRABAJO-POR-PAREJAS-EJ3.csproj -f net10.0-windows10.0.19041.0
-```
+1. Abrir la solución `TRABAJO-POR-PAREJAS-EJ3.slnx` en **Visual Studio**.
+2. En la barra superior, junto al botón verde de ejecución (**Play**), seleccionar el destino:
+   - **Android (Dispositivo físico recomendado):** `Framework` ➔ `net10.0-android` y elegir el móvil conectado por USB (con la **Depuración por USB** activada y autorizada).
+   - **Windows:** `Windows Machine` (`net10.0-windows10.0.19041.0`).
+3. Pulsar **F5** (o el botón **Play**) para compilar, instalar y ejecutar la aplicación.
